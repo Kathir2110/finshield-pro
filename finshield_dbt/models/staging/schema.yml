@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Staged and cleaned customer data"
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: kyc_tier
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['SDD', 'BasicKYC', 'EDD']
+      - name: risk_grade
+        tests:
+          - accepted_values:
+              values: ['A', 'B', 'C', 'D']
+      - name: pep_status
+        tests:
+          - accepted_values:
+              values: ['clean', 'pep_detected', 'sanctioned', 'adverse_media']
+
+  - name: stg_transactions
+    description: "Staged and cleaned transaction data"
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null

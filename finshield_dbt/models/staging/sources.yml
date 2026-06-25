@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: gold
+    database: FINSHIELD
+    schema: GOLD
+    tables:
+      - name: DIM_CUSTOMER
+        description: "Customer master table with KYC and risk data"
+      - name: FACT_TRANSACTIONS
+        description: "All customer transactions"
+      - name: FACT_RISK_SCORES
+        description: "ML model risk scores per customer"
+      - name: FACT_STR_REPORTS
+        description: "AML suspicious transaction reports"

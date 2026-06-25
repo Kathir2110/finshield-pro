@@ -1,0 +1,34 @@
+[0m11:29:23.107527 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cd8e550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cd8e850>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ce17550>]}
+
+
+============================== 11:29:23.110076 | 9c163042-0b72-4a6d-ba92-9c2be5d44156 ==============================
+[0m11:29:23.110076 [info ] [MainThread]: Running with dbt=1.11.11
+[0m11:29:23.110385 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'debug': 'False', 'invocation_command': 'dbt init finshield_dbt', 'log_cache_events': 'False', 'empty': 'None', 'write_json': 'True', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'printer_width': '80', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'target_path': 'None', 'partial_parse': 'True', 'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'quiet': 'False', 'log_format': 'default', 'profiles_dir': '/Users/kathir/.dbt', 'use_experimental_parser': 'False', 'log_path': 'logs', 'indirect_selection': 'eager', 'warn_error': 'None'}
+[0m11:29:23.119622 [info ] [MainThread]: Creating dbt configuration folder at /Users/kathir/.dbt
+[0m11:29:23.120699 [debug] [MainThread]: Starter project path: /Users/kathir/finshield_pro/finshield_pro/venv/lib/python3.11/site-packages/dbt/include/starter_project
+[0m11:29:23.125794 [info ] [MainThread]: 
+Your new dbt project "finshield_dbt" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:29:23.126005 [info ] [MainThread]: Setting up your profile.
+[0m11:29:56.676677 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m11:29:56.677131 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m11:29:56.677288 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m11:32:29.732219 [info ] [MainThread]: Profile finshield_dbt written to /Users/kathir/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m11:32:30.150925 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 187.07973, "process_in_blocks": "0", "process_kernel_time": 0.369448, "process_mem_max_rss": "217432064", "process_out_blocks": "0", "process_user_time": 1.534472}
+[0m11:32:30.153650 [debug] [MainThread]: Command `dbt init` succeeded at 11:32:30.153351 after 187.08 seconds
+[0m11:32:30.156046 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107bc0ed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ce57f10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ca2e0d0>]}
+[0m11:32:30.157189 [debug] [MainThread]: Flushing usage events
+[0m11:32:31.763827 [debug] [MainThread]: An error was encountered while trying to flush usage events
