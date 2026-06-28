@@ -1,9 +1,10 @@
 """
 FinShield Pro — Snowflake Gold Layer Loader
-Sprint 2 | Fixed version
+Sprint 2 | Step 2 — Fixed version
 """
 
 import pandas as pd
+import numpy as np
 import snowflake.connector
 from snowflake.connector.pandas_tools import write_pandas
 import os
@@ -53,8 +54,8 @@ def load_customers():
         'RISK_GRADE':            merged['risk_grade'],
         'CREDIT_SCORE':          merged['credit_score'].astype(int),
         'PEP_STATUS':            merged['pep_status'].fillna('clean'),
-        'KYC_VALIDATION_STATUS': merged['kyc_validation_status_x'].fillna('verified'),
-        'CONFIDENCE_SCORE':      merged['confidence_score_x'].fillna(0.9).astype(float),
+        'KYC_VALIDATION_STATUS': merged['kyc_validation_status'].fillna('verified'),
+        'CONFIDENCE_SCORE':      merged['confidence_score'].fillna(0.9).astype(float),
         'RISK_SCORE_100':        merged['risk_score_100'].astype(float),
         'KYC_EXPIRY_DATE':       pd.to_datetime(merged['kyc_expiry_date']).dt.date,
         'TIER_REASON':           merged['tier_reason'],
@@ -99,6 +100,7 @@ def load_transactions():
         )
         total_loaded += nrows
         print(f"  {total_loaded:,} transactions loaded...")
+
     conn.close()
     print(f"✅ {total_loaded:,} transactions loaded to Snowflake Gold")
     return total_loaded
@@ -116,7 +118,7 @@ def verify_load():
                RISK_GRADE, PEP_STATUS, RISK_SCORE_100
         FROM FINSHIELD.GOLD.DIM_CUSTOMER LIMIT 5
     """)
-    print("\nSample customers in Snowflake Gold:")
+    print("\nSample customers:")
     for row in cursor.fetchall():
         print(f"  {row[0]} | {row[1]:<25} | {row[2]:<10} | {row[3]} | {row[4]:<15} | {row[5]}")
     conn.close()
